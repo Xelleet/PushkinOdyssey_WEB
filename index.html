@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Одиссея Пушкина — Историческое приключение</title>
+    <meta name="description" content="Семь дней. Один город. Неисчислимое количество неприятностей. Историческое приключение в Моздоке XIX века.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #171612;
+            --surface: #211f19;
+            --gold: #c4a477;
+            --gold-light: #e0c49a;
+            --text: #e9e0d0;
+            --muted: #9e9585;
+            --border: rgba(196,164,119,.25);
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Manrope', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* BACKGROUND */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            opacity: .13;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-matter.png");
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 28px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 130px 10% 100px;
+            background:
+                linear-gradient(90deg, rgba(15,14,12,.95) 0%, rgba(15,14,12,.68) 48%, rgba(15,14,12,.2) 100%),
+                linear-gradient(0deg, var(--bg), transparent 35%),
+                url("assets/cover.png") center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            animation: appear 1.2s ease forwards;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 11px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-size: clamp(65px, 9vw, 125px);
+            font-weight: 500;
+            line-height: .85;
+            color: var(--gold-light);
+            margin-bottom: 30px;
+        }
+
+        .subtitle {
+            font-family: var(--serif);
+            font-size: clamp(23px, 3vw, 34px);
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 28px;
+        }
+
+        .hero-description {
+            max-width: 480px;
+            font-size: 14px;
+            line-height: 2;
+            color: #bcb3a4;
+            margin-bottom: 42px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 17px 30px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #171612;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 120px 10%;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: var(--serif);
+            font-size: clamp(42px, 6vw, 68px);
+            font-weight: 500;
+            color: var(--gold-light);
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            background: var(--surface);
+            text-align: center;
+        }
+
+        .intro-text {
+            max-width: 750px;
+            margin: auto;
+            font-family: var(--serif);
+            font-size: 25px;
+            line-height: 1.8;
+            color: #c8bdab;
+        }
+
+        .ornament {
+            color: var(--gold);
+            font-size: 28px;
+            margin: 35px 0;
+        }
+
+        /* STORY */
+
+        .story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 90px;
+            align-items: center;
+        }
+
+        .story-text {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2.2;
+        }
+
+        .story-image {
+            min-height: 480px;
+            background:
+                linear-gradient(0deg, rgba(0,0,0,.2), transparent),
+                url("assets/mozdoc.jpg") center/cover;
+            border: 1px solid var(--border);
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            background: var(--surface);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .7s;
+            filter: sepia(15%) brightness(.8);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+            filter: none;
+        }
+
+        /* FEATURES */
+
+        .features {
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .feature {
+            padding: 35px 25px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.015);
+            transition: .3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+        }
+
+        .feature-number {
+            font-family: var(--serif);
+            font-size: 42px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-family: var(--serif);
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* CTA */
+
+        .final {
+            text-align: center;
+            background:
+                linear-gradient(rgba(18,16,13,.85), rgba(18,16,13,.95)),
+                url("assets/carriage.jpg") center/cover;
+        }
+
+        .final p {
+            color: var(--muted);
+            margin: 0 auto 35px;
+            max-width: 550px;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        footer {
+            padding: 35px 10%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        /* ANIMATION */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            nav {
+                padding: 22px 6%;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 9px;
+            }
+
+            .hero {
+                padding: 150px 7% 90px;
+                background-position: 60% center;
+            }
+
+            section {
+                padding: 85px 7%;
+            }
+
+            .story {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .story-image {
+                min-height: 350px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-item:first-child {
+                grid-column: span 2;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 10px;
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:first-child {
+                grid-column: auto;
+            }
+
+            .gallery-item {
+                height: 240px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#" class="logo">ПО.</a>
+
+    <div class="nav-links">
+        <a href="#story">История</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#about">О проекте</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Историческое приключение · XIX век</div>
+
+        <h1>Одиссея<br>Пушкина</h1>
+
+        <div class="subtitle">
+            Путешествие начинается с поломки.
+        </div>
+
+        <p class="hero-description">
+            Молодой Александр Сергеевич Пушкин.
+            Сломанная карета. Провинциальный Моздок.
+            Семь дней, которые обещают оказаться
+            куда интереснее самого путешествия.
+        </p>
+
+        <div class="buttons">
+            <a class="btn btn-primary"
+               href="https://obdel.itch.io/pushkinsodyssey"
+               target="_blank">
+                Играть на itch.io ↗
+            </a>
+
+            <a class="btn btn-outline" href="#story">
+                Узнать историю
+            </a>
+        </div>
+    </div>
+</header>
+
+<section class="intro">
+    <div class="section-label">Предисловие</div>
+
+    <div class="intro-text">
+        «Путешествие — это всегда приключение.
+        Особенно когда твоя карета ломается
+        посреди Кавказа, а ближайший город
+        обещает гораздо больше неприятностей,
+        чем ты мог предположить».
+    </div>
+
+    <div class="ornament">✦ ❧ ✦</div>
+</section>
+
+<section class="story" id="story">
+    <div class="story-image"></div>
+
+    <div class="reveal">
+        <div class="section-label">Место действия</div>
+
+        <h2>Моздок.<br>1820-е годы.</h2>
+
+        <p class="story-text">
+            Погода выдалась отвратительной.
+            Карета выходит из строя, и дальнейший
+            путь приходится отложить.
+
+            <br><br>
+
+            Пока возница занимается ремонтом,
+            Александр Сергеевич решает прогуляться
+            по городу.
+
+            <br><br>
+
+            Впереди целая неделя. Новые знакомства,
+            неожиданные встречи и истории,
+            которые вполне могли бы стать
+            предметом литературного вдохновения.
+        </p>
+    </div>
+</section>
+
+<section class="gallery" id="gallery">
+    <div class="section-label">Визуальная хроника</div>
+
+    <h2>Мир игры</h2>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="assets/mozdoc.jpg" alt="Моздок">
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/town.jpg" alt="Улицы города">
+        </div>
+
+        <div class="gallery-item">
+            <img src="assets/carriage.jpg" alt="Карета">
+        </div>
+    </div>
+</section>
+
+<section class="features" id="about">
+    <div class="section-label">Об игре</div>
+
+    <h2>Маленькая одиссея</h2>
+
+    <p class="story-text">
+        Авторское приключение, вдохновлённое
+        исторической эпохой и путешествием Пушкина
+        по Кавказу.
+    </p>
+
+    <div class="feature-grid">
+        <div class="feature reveal">
+            <div class="feature-number">I</div>
+            <h3>Исторический мир</h3>
+            <p>
+                Атмосфера провинциального Кавказа
+                начала XIX века.
+            </p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-number">II</div>
+            <h3>Свободное исследование</h3>
+            <p>
+                Знакомство с городом, его жителями
+                и повседневной жизнью.
+            </p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-number">III</div>
+            <h3>Авторская история</h3>
+            <p>
+                Исторические мотивы, художественный
+                вымысел и немного иронии.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="final">
+    <div class="section-label">Путешествие начинается</div>
+
+    <h2>В путь, Александр Сергеевич.</h2>
+
+    <p>
+        Карета когда-нибудь будет починена.
+        А пока Моздок ждёт своего самого
+        литературного путешественника.
+    </p>
+
+    <a class="btn btn-primary"
+       href="https://obdel.itch.io/pushkinsodyssey"
+       target="_blank">
+        Перейти на itch.io ↗
+    </a>
+</section>
+
+<footer>
+    <div>© 2026 PUSHKIN'S ODYSSEY</div>
+    <a href="https://obdel.itch.io/pushkinsodyssey">
+        itch.io ↗
+    </a>
+    <div>Создано Obdel</div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+        observer.observe(element);
+    });
+</script>
+
+</body>
+</html>
