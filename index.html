@@ -97,21 +97,36 @@
 
         /* HERO */
 
-        .hero {
+      .hero {
     min-height: 100vh;
     position: relative;
     display: flex;
     align-items: center;
     padding: 130px 10% 100px;
-    background:
-        linear-gradient(90deg,
-            rgba(15,14,12,1) 0%,
-            rgba(15,14,12,.92) 25%,
-            rgba(15,14,12,.55) 55%,
-            rgba(15,14,12,.1) 80%,
-            rgba(15,14,12,0) 100%),
-        linear-gradient(0deg, var(--bg), transparent 35%),
-        url("pushkin.png") right center / cover no-repeat;
+
+    background-color: #0f0e0c;
+    background-image:
+        linear-gradient(
+            90deg,
+            #0f0e0c 0%,
+            rgba(15, 14, 12, 0.98) 15%,
+            rgba(15, 14, 12, 0.85) 30%,
+            rgba(15, 14, 12, 0.45) 50%,
+            rgba(15, 14, 12, 0.08) 75%,
+            transparent 100%
+        ),
+        linear-gradient(
+            0deg,
+            var(--bg) 0%,
+            transparent 25%,
+            transparent 85%,
+            rgba(15, 14, 12, 0.4) 100%
+        ),
+        url("pushkin.png");
+
+    background-position: center, center, right center;
+    background-size: cover, cover, cover;
+    background-repeat: no-repeat;
 }
 
         .hero-content {
