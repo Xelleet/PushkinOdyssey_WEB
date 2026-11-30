@@ -243,12 +243,18 @@
         }
 
         .story-image {
-            min-height: 480px;
-            background:
-                linear-gradient(0deg, rgba(0,0,0,.2), transparent),
-                url("assets/mozdoc.jpg") center/cover;
-            border: 1px solid var(--border);
-        }
+    min-height: 480px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(15%) brightness(.9);
+}
 
         /* GALLERY */
 
